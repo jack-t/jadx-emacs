@@ -1,5 +1,4 @@
-package jadx.server.handlers;
-
+package dev.townsend.handlers;
 import com.google.gson.JsonObject;
 import jadx.server.ProjectManager;
 import jadx.server.RpcHandler;

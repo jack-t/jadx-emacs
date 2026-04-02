@@ -1,4 +1,4 @@
-package jadx.server;
+package dev.townsend;
 
 import java.io.IOException;
 import java.nio.file.Files;

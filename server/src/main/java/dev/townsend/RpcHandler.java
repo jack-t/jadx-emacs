@@ -1,4 +1,4 @@
-package jadx.server;
+package dev.townsend;
 
 import com.google.gson.JsonObject;
 

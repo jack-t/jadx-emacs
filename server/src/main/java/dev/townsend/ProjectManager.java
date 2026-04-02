@@ -1,5 +1,4 @@
-package jadx.server;
-
+package dev.townsend;
 import jadx.api.JadxArgs;
 import jadx.api.JadxDecompiler;
 

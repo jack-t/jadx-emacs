@@ -1,1 +1,1 @@
-rootProject.name = "jadx-server"
+rootProject.name = "server"
