@@ -1,0 +1,25 @@
+# Gradle
+.gradle/
+build/
+*.jar
+*.zip
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Java
+*.class
+*.log
+
+# Emacs
+*~
+*.elc
+.#*
+
+# Test artifacts
+*.apk.mappings/
