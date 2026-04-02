@@ -2,13 +2,14 @@ package jadx.server.handlers;
 
 import com.google.gson.JsonObject;
 import jadx.server.ProjectManager;
+import jadx.server.RpcHandler;
 
 /**
  * Handler for the 'close' RPC method.
  *
  * Closes and unloads an APK, freeing its resources.
  */
-public class CloseHandler {
+public class CloseHandler implements RpcHandler {
 
     private final ProjectManager projectManager;
 

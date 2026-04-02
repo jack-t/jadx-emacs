@@ -4,6 +4,9 @@ import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import jadx.server.handlers.OpenHandler;
+import jadx.server.handlers.ClassListHandler;
+import jadx.server.handlers.CloseHandler;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -33,12 +36,9 @@ public class RpcDispatch {
     }
 
     private void registerHandlers() {
-        // Handlers will be added here:
-        // handlers.put("open", new OpenHandler(projectManager));
-        // handlers.put("classList", new ClassListHandler(projectManager));
-        // handlers.put("decompile", new DecompileHandler(projectManager));
-        // handlers.put("rename", new RenameHandler(projectManager));
-        // handlers.put("close", new CloseHandler(projectManager));
+        handlers.put("open", new OpenHandler(projectManager));
+        handlers.put("classList", new ClassListHandler(projectManager));
+        handlers.put("close", new CloseHandler(projectManager));
     }
 
     /**
@@ -138,11 +138,4 @@ public class RpcDispatch {
             System.out.flush();
         }
     }
-}
-
-/**
- * Marker interface for RPC request handlers.
- */
-interface RpcHandler {
-    JsonObject handle(JsonObject params) throws Exception;
 }

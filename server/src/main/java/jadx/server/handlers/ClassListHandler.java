@@ -4,13 +4,14 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import jadx.api.JavaClass;
 import jadx.server.ProjectManager;
+import jadx.server.RpcHandler;
 
 /**
  * Handler for the 'classList' RPC method.
  *
  * Returns a list of all classes in the APK without decompiling them.
  */
-public class ClassListHandler {
+public class ClassListHandler implements RpcHandler {
 
     private final ProjectManager projectManager;
 

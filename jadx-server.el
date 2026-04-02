@@ -77,7 +77,8 @@ Accumulates lines and parses complete JSON objects."
 (defun jadx-server--handle-message (json-line)
   "Handle a single JSON-RPC message from the server."
   (condition-case err
-      (let* ((msg (json-read-from-string json-line))
+      (let* ((msg (json-parse-string json-line :object-type 'plist
+                                               :array-type 'list))
              (id (plist-get msg :id))
              (notification (plist-get msg :notification))
              (params (plist-get msg :params)))

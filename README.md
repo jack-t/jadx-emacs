@@ -84,7 +84,7 @@ Customize via `M-x customize-group RET jadx`:
 
 ## Implementation Status
 
-### Milestone 1: Load & List ✓ (Skeleton)
+### Milestone 1: Load & List ✓
 - Gradle project with jadx-core dependencies
 - RPC dispatcher and process management
 - OpenHandler and ClassListHandler

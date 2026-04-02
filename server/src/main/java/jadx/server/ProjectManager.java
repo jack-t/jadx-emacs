@@ -38,10 +38,6 @@ public class ProjectManager {
 
         JadxArgs args = new JadxArgs();
         args.setInputFiles(path.toFile());
-        // Set up mappings directory alongside the APK
-        Path mappingsDir = path.getParent()
-                .resolve(path.getFileName().toString().replaceFirst("\\.apk$", ".mappings"));
-        args.setMapFS(true); // Memory-map large files
 
         JadxDecompiler jadx = new JadxDecompiler(args);
         jadx.load();

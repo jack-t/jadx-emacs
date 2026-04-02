@@ -2,13 +2,14 @@ package jadx.server.handlers;
 
 import com.google.gson.JsonObject;
 import jadx.server.ProjectManager;
+import jadx.server.RpcHandler;
 
 /**
  * Handler for the 'open' RPC method.
  *
  * Opens an APK and triggers initial class loading.
  */
-public class OpenHandler {
+public class OpenHandler implements RpcHandler {
 
     private final ProjectManager projectManager;
 
