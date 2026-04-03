@@ -2,7 +2,7 @@ package dev.townsend.handlers;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import jadx.server.ProjectManager;
+import dev.townsend.ProjectManager;
 
 /**
  * Handler for the 'rename' RPC method.

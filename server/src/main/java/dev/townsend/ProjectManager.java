@@ -5,6 +5,7 @@ import jadx.api.JadxDecompiler;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -36,7 +37,7 @@ public class ProjectManager {
         }
 
         JadxArgs args = new JadxArgs();
-        args.setInputFiles(path.toFile());
+        args.setInputFiles(List.of(path.toFile()));
 
         JadxDecompiler jadx = new JadxDecompiler(args);
         jadx.load();

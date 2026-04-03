@@ -1,8 +1,8 @@
 package dev.townsend.handlers;
 
 import com.google.gson.JsonObject;
-import jadx.server.ProjectManager;
-import jadx.server.RpcHandler;
+import dev.townsend.ProjectManager;
+import dev.townsend.RpcHandler;
 
 /**
  * Handler for the 'open' RPC method.

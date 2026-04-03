@@ -4,9 +4,9 @@ import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import jadx.server.handlers.OpenHandler;
-import jadx.server.handlers.ClassListHandler;
-import jadx.server.handlers.CloseHandler;
+import dev.townsend.handlers.OpenHandler;
+import dev.townsend.handlers.ClassListHandler;
+import dev.townsend.handlers.CloseHandler;
 
 import java.io.BufferedReader;
 import java.io.IOException;
