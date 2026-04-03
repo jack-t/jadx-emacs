@@ -133,11 +133,18 @@ CLASS-NAME is the fully-qualified class name."
 (defun jadx-mode--annotation-at (point)
   "Get the annotation at POINT, if any.
 
-Returns a plist with :name, :type, :targetClass, or nil."
+Returns a plist with :type, :targetClass (and optionally :name), or nil."
   (when jadx-mode--annotations
-    ;; TODO: implement annotation lookup by character offset
-    ;; For now, return nil (requires server to provide detailed annotations)
-    nil))
+    (let ((bounds (bounds-of-thing-at-point 'symbol)))
+      (when bounds
+        ;; Jadx offsets are 0-indexed; Emacs buffer positions are 1-indexed.
+        (let ((sym-start (1- (car bounds)))
+              (sym-end   (1- (cdr bounds))))
+          (catch 'found
+            (dolist (ann jadx-mode--annotations)
+              (let ((offset (plist-get ann :offset)))
+                (when (and (>= offset sym-start) (< offset sym-end))
+                  (throw 'found ann))))))))))
 
 (provide 'jadx-mode)
 ;;; jadx-mode.el ends here
