@@ -18,6 +18,14 @@ public class ProjectManager {
 
     private final Map<String, JadxDecompiler> projects = new HashMap<>();
 
+    private Path canonicalize(String apkPath) {
+        Path path = Paths.get(apkPath).toAbsolutePath();
+        if (!path.toFile().exists()) {
+            throw new IllegalArgumentException("File not found: " + apkPath);
+        }
+        return path;
+    }
+
     /**
      * Load an APK and return a JadxDecompiler instance.
      *
@@ -31,10 +39,7 @@ public class ProjectManager {
             return projects.get(apkPath);
         }
 
-        Path path = Paths.get(apkPath);
-        if (!path.toFile().exists()) {
-            throw new IllegalArgumentException("File not found: " + apkPath);
-        }
+        Path path = canonicalize(apkPath);
 
         JadxArgs args = new JadxArgs();
         args.setInputFiles(List.of(path.toFile()));
@@ -42,7 +47,7 @@ public class ProjectManager {
         JadxDecompiler jadx = new JadxDecompiler(args);
         jadx.load();
 
-        projects.put(apkPath, jadx);
+        projects.put(path.toString(), jadx);
         return jadx;
     }
 
@@ -53,7 +58,7 @@ public class ProjectManager {
      * @return JadxDecompiler instance, or null if not loaded
      */
     public JadxDecompiler get(String apkPath) {
-        return projects.get(apkPath);
+        return projects.get(canonicalize(apkPath).toString());
     }
 
     /**
@@ -62,7 +67,7 @@ public class ProjectManager {
      * @param apkPath absolute path to the APK file
      */
     public void close(String apkPath) {
-        JadxDecompiler jadx = projects.remove(apkPath);
+        JadxDecompiler jadx = projects.remove(canonicalize(apkPath).toString());
         if (jadx != null) {
             jadx.close();
         }

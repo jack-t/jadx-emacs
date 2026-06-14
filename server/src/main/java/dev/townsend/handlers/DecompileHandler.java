@@ -1,6 +1,7 @@
 package dev.townsend.handlers;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import dev.townsend.RpcHandler;
 import jadx.api.ICodeInfo;
 import jadx.api.JavaClass;
 import jadx.api.JavaField;
@@ -17,7 +18,7 @@ import java.util.Map;
  * Decompiles a single class on demand and returns the source code
  * along with code annotations for navigation.
  */
-public class DecompileHandler {
+public class DecompileHandler implements RpcHandler {
 
     private final ProjectManager projectManager;
 

@@ -7,14 +7,20 @@ version = "1.0-SNAPSHOT"
 
 repositories {
     mavenCentral()
+    google()
 }
 
 dependencies {
-    implementation("io.github.skylot:jadx-core:1.5.1")
+    implementation("com.android.tools.build:aapt2:9.2.1-15009934")
+    implementation("io.github.skylot:jadx-core:1.5.5")
+    implementation("io.github.skylot:jadx-dex-input:1.5.5")
     implementation("com.google.code.gson:gson:2.13.1")
+    implementation("org.slf4j:slf4j-simple:2.0.7")
     testImplementation(platform("org.junit:junit-bom:6.0.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation("org.smali:dexlib2:2.5.2")
+
 }
 
 tasks.test {

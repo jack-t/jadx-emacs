@@ -44,7 +44,8 @@
                         "-jar" ,jar-path)
              :filter #'jadx-server--filter
              :sentinel #'jadx-server--sentinel
-             :noquery t))
+             :noquery t
+	     :stderr (get-buffer-create "*jadx-server-stderr*")))
       (message "jadx-server started"))))
 
 (defun jadx-server-stop ()
@@ -76,19 +77,23 @@ Accumulates lines and parses complete JSON objects."
 
 (defun jadx-server--handle-message (json-line)
   "Handle a single JSON-RPC message from the server."
-  (condition-case err
+  ;;(condition-case err
       (let* ((msg (json-parse-string json-line :object-type 'plist
                                                :array-type 'list))
              (id (plist-get msg :id))
              (notification (plist-get msg :notification))
-             (params (plist-get msg :params)))
+             (params (plist-get msg :params))
+	     (err (plist-get msg :error)))
+	(if err
+	    (error "jadx-server: error from server: %s" (plist-get err :code)))
         (if notification
             ;; Handle notification (no id)
             (jadx-server--handle-notification notification params)
           ;; Handle response
           (jadx-server--handle-response id params)))
-    (error
-     (message "jadx-server: error parsing message: %s" err))))
+;;    (error
+     ;;(message "jadx-server: handle message: %s" err)))
+)
 
 (defun jadx-server--handle-response (id params)
   "Dispatch a response to its callback."

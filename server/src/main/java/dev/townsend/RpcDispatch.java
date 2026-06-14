@@ -7,6 +7,7 @@ import com.google.gson.JsonParser;
 import dev.townsend.handlers.OpenHandler;
 import dev.townsend.handlers.ClassListHandler;
 import dev.townsend.handlers.CloseHandler;
+import dev.townsend.handlers.DecompileHandler;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -39,6 +40,7 @@ public class RpcDispatch {
         handlers.put("open", new OpenHandler(projectManager));
         handlers.put("classList", new ClassListHandler(projectManager));
         handlers.put("close", new CloseHandler(projectManager));
+        handlers.put("decompile", new DecompileHandler(projectManager));
     }
 
     /**
@@ -86,6 +88,7 @@ public class RpcDispatch {
         try {
             RpcHandler handler = handlers.get(method);
             if (handler == null) {
+                System.err.println("Method not found: " + method);
                 sendError(id, "method_not_found", "Method not implemented: " + method);
             } else {
                 JsonObject result = handler.handle(params);
