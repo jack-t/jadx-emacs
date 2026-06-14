@@ -35,10 +35,11 @@ where that seems to make sense.")
 (defvar jadx-mode-map
   (let ((map (make-sparse-keymap)))
     (set-keymap-parent map java-mode-map)
-    (define-key map (kbd "M-.") #'jadx-goto-definition)
-    (define-key map (kbd "n") #'jadx-rename-at-point)
-    (define-key map (kbd "g") #'jadx-refresh-buffer)
-    (define-key map (kbd "q") #'bury-buffer)
+    (keymap-set map "M-RET" #'jadx-goto-definition)
+    (keymap-set map "C-<down-mouse-1>" #'jadx-goto-definition-at-mouse)
+    (keymap-set map "n" #'jadx-rename-at-point)
+    (keymap-set map "g" #'jadx-refresh-buffer)
+    (keymap-set map "q" #'bury-buffer)
     map)
   "Keymap for jadx-mode.")
 
@@ -96,6 +97,19 @@ CLASS-NAME is the fully-qualified class name."
                 (goto-char (point-min)))
               (jadx-nav--custom-display-buffer buf display-buffer-action))))))))
 
+(defun jadx-goto-definition-at-mouse (event)
+  "Jump to the definition of the symbol at the position of the mouse event."
+  (interactive "e")
+  (let* ((posn (event-start event))
+	 (win (posn-window posn))
+	 (buf (window-buffer win))
+	 (pos (posn-point posn)))
+    (when (and win buf)
+      (with-current-buffer buf
+	(save-excursion
+	  (goto-char pos)
+	  (jadx-goto-definition))))))
+  
 (defun jadx-goto-definition ()
   "Jump to the definition of the symbol at point."
   (interactive)

@@ -33,7 +33,8 @@ where that seems to make sense.")
 (defvar jadx-nav-mode-map
   (let ((map (make-sparse-keymap)))
     (set-keymap-parent map outline-mode-map)
-    (define-key map (kbd "RET") #'jadx-nav-open-class)
+    (keymap-set map "M-RET" #'jadx-nav-open-class)
+    (keymap-set map "C-<down-mouse-1>" #'jadx-nav-open-class-at-mouse)
     map)
   "Keymap for jadx-nav-mode.")
 
@@ -46,8 +47,8 @@ where that seems to make sense.")
   "Major mode for navigating APK class trees.
 
 \\{jadx-nav-mode-map}"
-  :group 'jadx)
-  ;;(setq-local buffer-read-only t))
+  :group 'jadx
+  (setq-local buffer-read-only t))
 
 (defun jadx-nav-show (apk-path)
   "Show the class tree for an APK in a new buffer.
@@ -80,8 +81,9 @@ APK-PATH is the absolute path to the APK file."
 CLASSES is a list of class descriptors from the server."
   (let ((inhibit-read-only t))
     (erase-buffer))
-  ;; Group classes by package
-  (let ((packages (make-hash-table :test 'equal)))
+
+  (let ((packages (make-hash-table :test 'equal))
+	(inhibit-read-only t))
     (dolist (cls classes)
       (let* ((name (plist-get cls :name))
              (parts (split-string name "\\."))
@@ -92,7 +94,7 @@ CLASSES is a list of class descriptors from the server."
         (puthash pkg (cons (list :name name :classname classname)
                            (gethash pkg packages))
                  packages)))
-    ;; Render packages and classes
+    
     (dolist (pkg (sort (hash-table-keys packages) 'string<))
       (insert (format "* %s\n" pkg))
       (dolist (cls (reverse (gethash pkg packages)))
@@ -132,6 +134,20 @@ CLASSES is a list of class descriptors from the server."
         (message "No class on this line")
       (concat package "." class))))
 
+(defun jadx-nav-open-class-at-mouse (event)
+  "Open the class at location of mouse event in jadx-mode."
+  (interactive "e")
+  (let* ((posn (event-start event))
+	 (win (posn-window posn))
+	 (buf (window-buffer win))
+	 (pos (posn-point posn)))
+    (when (and win buf)
+      (with-current-buffer buf
+	(save-excursion
+	  (goto-char pos)
+	  (jadx-nav-open-class))))))
+	 
+
 (defun jadx-nav-open-class ()
   "Open the class at point in jadx-mode."
   (interactive)
@@ -143,4 +159,3 @@ CLASSES is a list of class descriptors from the server."
 
 
 (provide 'jadx-nav)
-;;; jadx-nav.el ends here
