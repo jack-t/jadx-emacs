@@ -62,19 +62,21 @@ public class DecompileHandler implements RpcHandler {
                 if (node == null) {
                     continue;
                 }
+
+                // Each annotation describes a point in the buffer. It could be a variable reference, a method call, the name of a class.
+                // In any event, the annotation describes how to get to that thing, which is called the "target".
+
                 JsonObject obj = new JsonObject();
                 obj.addProperty("offset", offset);
+                obj.add("def", assembleAnnotation(cls, node));
+                // what do we need to assemble the tooltip?
+
                 if (node instanceof JavaClass) {
                     obj.addProperty("type", "class");
-                    obj.addProperty("targetClass", node.getFullName());
                 } else if (node instanceof JavaMethod) {
                     obj.addProperty("type", "method");
-                    obj.addProperty("targetClass", node.getDeclaringClass().getFullName());
-                    obj.addProperty("name", node.getName());
                 } else if (node instanceof JavaField) {
                     obj.addProperty("type", "field");
-                    obj.addProperty("targetClass", node.getDeclaringClass().getFullName());
-                    obj.addProperty("name", node.getName());
                 } else {
                     continue;
                 }
@@ -86,5 +88,21 @@ public class DecompileHandler implements RpcHandler {
         result.addProperty("code", code);
         result.add("annotations", annotations);
         return result;
+    }
+
+    private JsonObject assembleAnnotation(JavaClass parent, JavaNode node) {
+        JavaClass declClass = node.getDeclaringClass();
+        // how do we determine whether this class is "in" the parent class?
+
+        if (node instanceof JavaClass) {
+
+        } else if (node instanceof JavaField) {
+
+        } else if (node instanceof JavaMethod) {
+
+        } else {
+            throw new IllegalArgumentException("Can't create annotation for this node");
+        }
+        return null;
     }
 }

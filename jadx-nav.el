@@ -33,7 +33,7 @@ where that seems to make sense.")
 (defvar jadx-nav-mode-map
   (let ((map (make-sparse-keymap)))
     (set-keymap-parent map outline-mode-map)
-    (keymap-set map "M-RET" #'jadx-nav-open-class)
+    (keymap-set map "RET" #'jadx-nav-open-class)
     (keymap-set map "C-<down-mouse-1>" #'jadx-nav-open-class-at-mouse)
     map)
   "Keymap for jadx-nav-mode.")
@@ -147,7 +147,6 @@ CLASSES is a list of class descriptors from the server."
 	  (goto-char pos)
 	  (jadx-nav-open-class))))))
 	 
-
 (defun jadx-nav-open-class ()
   "Open the class at point in jadx-mode."
   (interactive)
